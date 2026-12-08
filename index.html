@@ -3,152 +3,269 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Quayline | RFQ triage and quote drafts for export manufacturers</title>
-<meta name="description" content="Quayline sorts your new RFQ emails every day, pulls the specs from each one, flags what is missing and drafts the quote. You set the price and you send it.">
-<link rel="icon" href="4-favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Quayline | RFQ triage and quote drafts for auto-parts exporters</title>
+<meta name="description" content="Quayline sorts your inbound RFQs every day, pulls the specs, flags what is missing and drafts the quote. You set the price and press send.">
+<link rel="icon" type="image/png" href="11-qfavicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0F2E4A;--paper:#F7F1EA;--amber:#D1872A;--ink:#1c2b3a;--mut:#5b6a78;--line:#e3d9cc}
-*{box-sizing:border-box;margin:0}
-body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-img{max-width:100%;height:auto;display:block}
+:root{--forest:#044123;--ink:#012F12;--pale:#A8D8B0;--lime:#BDF888;--paper:#F4F7F2;--text:#0B1A12;--muted:#4d6154;--red:#e0523f}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--text);background:var(--paper);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.cond{font-family:"Archivo Narrow","Archivo",Impact,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.02}
+img{display:block;max-width:100%}
 a{color:inherit}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.12;font-weight:700}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;background:rgba(247,241,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
-header img{height:36px}
-nav{display:flex;gap:26px;align-items:center;font-size:15px}
-nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--navy)}
-.btn{display:inline-block;background:var(--navy);color:#fff!important;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:600;font-size:16px;border:2px solid var(--navy)}
-.btn:hover{background:#0b2238}
-.btn.ghost{background:transparent;color:var(--navy)!important}
-nav .btn{padding:9px 18px;font-size:15px;color:#fff}
-.hero{padding:72px 0 56px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
-.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:16px}
-h1{font-size:clamp(36px,5vw,58px);margin-bottom:20px}
-.hero p.lead{font-size:19px;color:var(--mut);max-width:520px;margin-bottom:28px}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero img{border-radius:14px;box-shadow:0 24px 50px -24px rgba(15,46,74,.45)}
-section{padding:72px 0}
-section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
-.sub{color:var(--mut);max-width:620px;margin-bottom:44px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.card img{border-radius:12px;margin-bottom:18px;aspect-ratio:3/2;object-fit:cover;width:100%}
-.card .n{font-family:Fraunces,serif;color:var(--amber);font-weight:700;font-size:15px;letter-spacing:.08em}
-.card h3{font-size:22px;margin:4px 0 8px}
-.card p{color:var(--mut);font-size:16px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-ul.ticks{list-style:none;padding:0;margin-top:18px}
-ul.ticks li{padding:9px 0 9px 32px;position:relative;border-bottom:1px solid var(--line)}
-ul.ticks li:before{content:"";position:absolute;left:4px;top:17px;width:12px;height:7px;border-left:3px solid var(--amber);border-bottom:3px solid var(--amber);transform:rotate(-45deg)}
-.split img{border-radius:14px;box-shadow:0 24px 50px -24px rgba(15,46,74,.4)}
-.price{background:var(--navy);color:#fff;border-radius:18px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.price h2{color:#fff}
-.price .big{font-family:Fraunces,serif;font-size:64px;font-weight:700;line-height:1}
-.price .big small{font-size:20px;font-weight:600;opacity:.8}
-.price p{color:#cfd9e3}
-.price ul{list-style:none;padding:0;color:#e6edf3}
-.price li{padding:6px 0 6px 26px;position:relative}
-.price li:before{content:"";position:absolute;left:2px;top:14px;width:10px;height:6px;border-left:2.5px solid #E8A048;border-bottom:2.5px solid #E8A048;transform:rotate(-45deg)}
-.price .btn{background:var(--amber);border-color:var(--amber);color:#0b2238!important;margin-top:22px}
-.faq details{border-bottom:1px solid var(--line);padding:18px 0}
-.faq summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:18px}
-.faq p{color:var(--mut);margin-top:10px;max-width:760px}
-.final{text-align:center}
-.final .sub{margin:0 auto 28px}
-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-footer img{height:28px}
-@media(max-width:860px){
- .hero .wrap,.split,.price{grid-template-columns:1fr}
- .steps{grid-template-columns:1fr}
- .hero{padding:40px 0 32px}section{padding:52px 0}
- nav a:not(.btn){display:none}
- .price{padding:30px 22px}.price .big{font-size:52px}
- .split .first{order:-1}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--lime);z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s,box-shadow .3s}
+nav.solid{background:rgba(1,47,18,.88);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+nav img{height:30px;width:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--ink);font-weight:600;text-decoration:none;padding:14px 26px;border-radius:999px;border:0;font:600 16px Archivo,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(189,248,136,.35)}
+.btn.sm{padding:9px 20px;font-size:14px}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.btn.dark{background:var(--forest);color:#fff}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(1000px 600px at 78% 40%,#0b5c33 0%,var(--forest) 40%,var(--ink) 100%);color:#fff;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:center;position:relative;z-index:2}
+.eyebrow{display:inline-block;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);margin-bottom:22px}
+.hero h1{font-size:clamp(46px,7.2vw,96px);text-transform:uppercase}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);max-width:520px;margin:26px 0 34px;color:rgba(255,255,255,.82)}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.mascot{position:relative;display:flex;justify-content:center}
+.mascot img{width:min(520px,100%);filter:drop-shadow(0 40px 40px rgba(0,0,0,.35));animation:bob 5s ease-in-out infinite;will-change:transform}
+@keyframes bob{50%{transform:translateY(-14px) rotate(-1.2deg)}}
+.float{position:absolute;opacity:.9;pointer-events:none;will-change:transform}
+.float.a{width:min(46vw,620px);left:-8%;top:8%;opacity:.16;filter:blur(1px)}
+.ring{position:absolute;right:-12%;top:50%;width:min(60vw,760px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(189,248,136,.18);transform:translateY(-50%)}
+.ring.b{width:min(44vw,560px);right:-4%;border-color:rgba(168,216,176,.18)}
+.scrollcue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55);z-index:2}
+.scrollcue::after{content:"";display:block;width:1px;height:34px;margin:8px auto 0;background:linear-gradient(var(--lime),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* marquee */
+.marq{background:var(--lime);color:var(--ink);overflow:hidden;white-space:nowrap;padding:16px 0}
+.marq div{display:inline-block;animation:mq 34s linear infinite;font:700 22px "Archivo Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.marq span{margin:0 28px}
+.marq span::before{content:"";display:inline-block;width:10px;height:10px;background:var(--forest);transform:skewX(-25deg);margin-right:28px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* pinned sequence */
+.seq{position:relative;height:340vh;background:var(--paper)}
+.seq .stick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;max-width:1160px;margin:0 auto;padding:0 24px}
+.caps{position:relative;height:300px}
+.cap{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}
+.cap.on{opacity:1;transform:none}
+.cap .n{font:700 15px Archivo;letter-spacing:.14em;color:var(--forest);text-transform:uppercase}
+.cap h2{font-size:clamp(36px,4.6vw,62px);margin:12px 0 16px;color:var(--ink);text-transform:uppercase}
+.cap p{font-size:18px;color:var(--muted);max-width:430px}
+.stage{position:relative;aspect-ratio:1.4;width:100%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;will-change:transform,opacity}
+.stage .mini{position:absolute;right:2%;bottom:-2%;width:30%;height:auto;inset:auto 2% -2% auto;z-index:3}
+.dots{position:absolute;left:24px;bottom:34px;display:flex;gap:8px}
+.dots i{width:34px;height:4px;border-radius:2px;background:rgba(1,47,18,.15);overflow:hidden;position:relative}
+.dots i b{position:absolute;inset:0;background:var(--forest);transform:scaleX(0);transform-origin:left}
+
+/* steps */
+section.pad{padding:120px 0}
+.sh{max-width:720px;margin-bottom:60px}
+.sh h2{font-size:clamp(38px,5.2vw,70px);text-transform:uppercase;color:var(--ink)}
+.sh p{font-size:19px;color:var(--muted);margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border-radius:28px;padding:26px 24px 30px;box-shadow:0 1px 0 rgba(1,47,18,.06),0 20px 50px -30px rgba(1,47,18,.35);transition:transform .35s,box-shadow .35s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -28px rgba(1,47,18,.45)}
+.card .art{height:190px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;background:radial-gradient(circle at 50% 60%,#e7f3e3,transparent 70%)}
+.card .art img{max-height:100%;width:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .art img{transform:scale(1.1) rotate(-3deg)}
+.card .k{font:700 14px Archivo;color:var(--forest);letter-spacing:.14em}
+.card h3{font-size:28px;margin:6px 0 10px;color:var(--ink);text-transform:uppercase}
+.card p{color:var(--muted);font-size:16px}
+
+/* dark band */
+.band{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.band .grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.band h2{font-size:clamp(38px,5vw,66px);text-transform:uppercase}
+.band h2 em{font-style:normal;color:var(--lime)}
+.band p{color:rgba(255,255,255,.78);font-size:19px;margin-top:20px;max-width:520px}
+.list{display:grid;gap:14px}
+.row{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px 24px}
+.row b{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--ink);font:700 18px "Archivo Narrow"}
+.row h3{font-size:24px;text-transform:uppercase;margin-bottom:4px}
+.row p{margin:0;font-size:16px;color:rgba(255,255,255,.72)}
+
+/* pilot + form */
+.pilot{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.facts{display:grid;gap:12px;margin-top:30px}
+.facts div{display:flex;gap:14px;align-items:center;font-size:18px}
+.facts i{width:12px;height:12px;background:var(--forest);transform:skewX(-25deg);flex:none}
+form{background:#fff;border-radius:30px;padding:34px;box-shadow:0 30px 70px -40px rgba(1,47,18,.5)}
+form h3{font-size:34px;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+form>p{color:var(--muted);margin-bottom:22px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,textarea{width:100%;font:16px Archivo,sans-serif;padding:14px 16px;border:1.5px solid #cfdacf;border-radius:14px;background:var(--paper);transition:border .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--forest);box-shadow:0 0 0 4px rgba(4,65,35,.12)}
+textarea{min-height:110px;resize:vertical}
+form .btn{margin-top:22px;width:100%;justify-content:center}
+.note{font-size:14px;margin-top:14px;color:var(--forest);font-weight:600;min-height:20px}
+footer{background:var(--ink);color:rgba(255,255,255,.6);padding:50px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer img{height:30px;width:auto}
+
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:900px){
+ .hero .wrap,.band .grid,.pilot{grid-template-columns:1fr}
+ .hero{padding-top:96px}
+ .mascot img{width:min(340px,80%)}
+ .hero .wrap{gap:0}
+ .steps{grid-template-columns:1fr 1fr}
+ .seq{height:300vh}
+ .seq .stick{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:0}
+ .caps{height:230px;order:1}
+ .stage{order:0;aspect-ratio:1.5}
+ .dots{display:none}
+ section.pad{padding:80px 0}
 }
+@media(max-width:560px){.scrollcue{display:none}.steps{grid-template-columns:1fr}.hero h1{font-size:46px}.nav-cta{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
- <a href="#top"><img src="10-lockup-h.png" alt="Quayline"></a>
- <nav><a href="#how">How it works</a><a href="#pilot">Pilot</a><a href="#faq">FAQ</a><a class="btn" href="#contact">Start a pilot</a></nav>
-</div></header>
+<div class="progress" id="prog"></div>
+<nav id="nav"><div class="wrap">
+  <a href="#top" aria-label="Quayline"><img src="8-qlogorev.webp" alt="Quayline"></a>
+  <a class="btn sm nav-cta" href="#contact">Request a pilot</a>
+</div></nav>
 
-<main id="top">
-<div class="hero"><div class="wrap">
- <div>
-  <div class="eyebrow">RFQ desk for export manufacturers</div>
-  <h1>Every inquiry sorted. Every quote drafted.</h1>
-  <p class="lead">Each day we go through your new RFQ emails, pull the specs out of every one, flag what the buyer forgot to say, and hand you a quote draft. You set the price. You press send.</p>
-  <div class="cta"><a class="btn" href="#contact">Start a 2-week pilot</a><a class="btn ghost" href="#how">See how it works</a></div>
- </div>
- <img src="5-hero.jpg" alt="A quiet harbor quay at dawn with a paper document resting at the water edge" width="1100" height="730">
+<header class="hero" id="top">
+  <div class="ring"></div><div class="ring b"></div>
+  <img class="float a" id="fchaos" src="2-qchaos.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">RFQ triage for auto-parts exporters</span>
+      <h1>Every RFQ<br>sorted <em>before</em><br>breakfast.</h1>
+      <p class="lead">Quayline reads your new inquiries each day, pulls out the specs, flags what is missing and drafts the quote. You set the price and press send.</p>
+      <div class="cta"><a class="btn" href="#contact">Request a pilot &rarr;</a><a class="btn ghost" href="#how">See how a day works</a></div>
+    </div>
+    <div class="mascot"><img id="mascot" src="1-qmascot.webp" alt="Quayline mascot, a green cargo crate with a hi-vis cap holding a checklist"></div>
+  </div>
+  <div class="scrollcue">Scroll</div>
+</header>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Brake parts</span><span>Filters</span><span>Suspension</span><span>Bearings</span><span>Gaskets</span><span>Lighting</span><span>Wheel hubs</span><span>Belts</span>
+  <span>Brake parts</span><span>Filters</span><span>Suspension</span><span>Bearings</span><span>Gaskets</span><span>Lighting</span><span>Wheel hubs</span><span>Belts</span>
 </div></div>
 
-<section id="how" class="alt"><div class="wrap">
- <h2>One daily routine, three clear steps</h2>
- <p class="sub">Quayline is a service, not software to learn. Forward or share your inquiry inbox and the work arrives ready to review.</p>
- <div class="steps">
-  <div class="card"><img src="8-inbox.jpg" alt="Incoming letters sorted into labelled trays" loading="lazy"><div class="n">01</div><h3>Sort</h3><p>New inquiries are separated from spam, follow-ups and repeat buyers, then ranked so the serious ones are on top.</p></div>
-  <div class="card"><img src="3-extract.jpg" alt="A document with highlighted specifications and a flag on a missing field" loading="lazy"><div class="n">02</div><h3>Extract and flag</h3><p>Product, quantity, material, size, target price, delivery terms and destination are pulled from every email. Anything missing is flagged, with a ready question for the buyer.</p></div>
-  <div class="card"><img src="13-quote.jpg" alt="A finished quote sheet with a pen resting on it" loading="lazy"><div class="n">03</div><h3>Draft the quote</h3><p>A quote draft built from your own price list and terms lands in your queue. You review it, set the final price and send it yourself.</p></div>
- </div>
-</div></section>
-
-<section><div class="wrap split">
- <div>
-  <h2>Faster replies win the order</h2>
-  <p class="sub" style="margin-bottom:0">Buyers send the same inquiry to many factories. The ones who answer first, with complete numbers, get the next conversation.</p>
-  <ul class="ticks">
-   <li>A same-day first reply on every serious inquiry</li>
-   <li>No more digging through threads for the missing spec</li>
-   <li>Consistent quote format, in your terms and your currency</li>
-   <li>Your price and your send button, always</li>
-  </ul>
- </div>
- <img class="first" src="13-quote.jpg" alt="A quote sheet ready to be signed" loading="lazy">
-</div></section>
-
-<section id="pilot" class="alt"><div class="wrap">
- <div class="price">
-  <div>
-   <div class="eyebrow">Pilot</div>
-   <h2>Try it on your real inbox for two weeks</h2>
-   <p>Up to 20 RFQs handled end to end. If it does not save you time, you stop and owe nothing more.</p>
+<section class="seq" id="how">
+  <div class="stick">
+    <div class="caps">
+      <div class="cap on" data-i="0"><div class="n">Monday, 7:40</div><h2>63 new inquiries.</h2><p>Half are missing a part number. Three are the same buyer. One is a photo of a brake disc with no message.</p></div>
+      <div class="cap" data-i="1"><div class="n">Sort</div><h2>Quayline steps in.</h2><p>Every email gets read, grouped by buyer and part, and ranked by how ready it is to quote.</p></div>
+      <div class="cap" data-i="2"><div class="n">Ready by morning</div><h2>Drafts, in order.</h2><p>Specs pulled out. Gaps flagged. A draft quote waiting for each one. You decide the price.</p></div>
+    </div>
+    <div class="stage" id="stage">
+      <img id="sChaos" src="2-qchaos.webp" alt="A messy pile of RFQ emails">
+      <img id="sSorted" src="3-qsorted.webp" alt="A neat tray of sorted quote drafts" style="opacity:0">
+      <img class="mini" id="sMasco" src="1-qmascot.webp" alt="" aria-hidden="true" style="opacity:0">
+    </div>
+    <div class="dots" id="dots"><i><b></b></i><i><b></b></i><i><b></b></i></div>
   </div>
-  <div>
-   <div class="big">$99 <small>for 2 weeks</small></div>
-   <ul style="margin-top:18px"><li>Up to 20 RFQs</li><li>Daily sorted list with specs extracted</li><li>Missing-information flags with suggested questions</li><li>Quote drafts for you to price and send</li></ul>
-   <a class="btn" href="#contact">Start a pilot</a>
+</section>
+
+<section class="pad" id="steps">
+  <div class="wrap">
+    <div class="sh rv"><h2>What happens to each inquiry</h2><p>Every day, the same four moves. Nothing leaves your hands without your say.</p></div>
+    <div class="steps">
+      <div class="card rv"><div class="art"><img src="4-qstep1.webp" alt="" loading="lazy"></div><div class="k">01</div><h3>Sort</h3><p>New emails are grouped by buyer and part, and ranked by how ready they are.</p></div>
+      <div class="card rv d1"><div class="art"><img src="5-qstep2.webp" alt="" loading="lazy"></div><div class="k">02</div><h3>Extract</h3><p>Part numbers, quantities, materials and target dates are pulled from each message and attachment.</p></div>
+      <div class="card rv d2"><div class="art"><img src="6-qstep3.webp" alt="" loading="lazy"></div><div class="k">03</div><h3>Flag</h3><p>Anything missing is listed, so you can ask the buyer once instead of five times.</p></div>
+      <div class="card rv d3"><div class="art"><img src="7-qstep4.webp" alt="" loading="lazy"></div><div class="k">04</div><h3>Draft</h3><p>A quote draft is ready for each inquiry. You set the price and send it.</p></div>
+    </div>
   </div>
- </div>
-</div></section>
+</section>
 
-<section id="faq"><div class="wrap faq">
- <h2>Questions factories ask</h2>
- <p class="sub">Short answers. Write to us if yours is missing.</p>
- <details><summary>Who sets the final price?</summary><p>You do. Quayline drafts from the price list and terms you give us. Nothing is priced or sent on your behalf.</p></details>
- <details><summary>Does Quayline email my buyers?</summary><p>No. You send every quote and every reply from your own mailbox. We prepare the drafts and the questions.</p></details>
- <details><summary>What do you need from me?</summary><p>Access to the inbox where inquiries arrive (or forwarded copies), a current price list, and your standard terms: MOQ, lead time, payment, Incoterms.</p></details>
- <details><summary>Which products and markets does it suit?</summary><p>Made-to-spec and catalogue products where buyers ask for quantities, materials and dimensions by email. If your RFQs are mostly one-line questions, tell us and we will say honestly whether it fits.</p></details>
- <details><summary>What happens after two weeks?</summary><p>You decide. Continue, change the scope, or stop. There is no contract to cancel.</p></details>
- <details><summary>Is my inbox kept private?</summary><p>Inquiry content is used only to prepare your drafts. We do not share it, and you can end access at any time.</p></details>
-</div></section>
+<section class="pad band">
+  <div class="wrap grid">
+    <div class="rv"><h2>You keep the <em>decisions.</em></h2><p>Quayline is a service, not software to learn. We do the reading and the first draft. The price, the terms and the send button are always yours.</p></div>
+    <div class="list">
+      <div class="row rv"><b>1</b><div><h3>Price stays yours</h3><p>Drafts arrive without a final price. You decide what each buyer sees.</p></div></div>
+      <div class="row rv d1"><b>2</b><div><h3>Nothing sends itself</h3><p>No email goes to a buyer unless you send it.</p></div></div>
+      <div class="row rv d2"><b>3</b><div><h3>Built for parts exporters</h3><p>Part numbers, cross references, fitment and MOQs are the language of the work.</p></div></div>
+    </div>
+  </div>
+</section>
 
-<section id="contact" class="alt final"><div class="wrap">
- <h2>Send us three recent RFQs</h2>
- <p class="sub">Email three real inquiries (remove anything you prefer to keep private) and we will return the sorted, extracted and drafted versions so you can judge the work before the pilot starts.</p>
- <a class="btn" href="mailto:toniadreal11@gmail.com?subject=Quayline%20pilot&body=Company%3A%0AProducts%3A%0ARFQs%20per%20week%3A">Email Quayline</a>
-</div></section>
-</main>
+<section class="pad" id="contact">
+  <div class="wrap pilot">
+    <div class="rv">
+      <div class="sh" style="margin-bottom:0"><h2>Try it on your own inbox</h2><p>A short pilot on real RFQs from your own inbox. If it does not save your team time, you will know in two weeks.</p></div>
+      <div class="facts">
+        <div><i></i>Two weeks</div>
+        <div><i></i>Up to 20 real RFQs</div>
+        <div><i></i>No software to install</div>
+      </div>
+    </div>
+    <form class="rv d1" id="form" action="https://formspree.io/f/FORM_ID" method="POST">
+      <h3>Request a pilot</h3>
+      <p>Tell us a little about your factory. We reply within one working day.</p>
+      <label for="n">Your name</label><input id="n" name="name" required autocomplete="name">
+      <label for="c">Company</label><input id="c" name="company" required autocomplete="organization">
+      <label for="e">Work email</label><input id="e" name="email" type="email" required autocomplete="email">
+      <label for="m">What do you export?</label><textarea id="m" name="message" placeholder="Product lines, markets, roughly how many RFQs a week"></textarea>
+      <button class="btn dark" type="submit">Send request</button>
+      <div class="note" id="note" role="status"></div>
+    </form>
+  </div>
+</section>
 
-<footer><div class="wrap">
- <img src="10-lockup-h.png" alt="Quayline">
- <div>RFQ triage and quote drafts for export manufacturers. &copy; 2026 Quayline</div>
-</div></footer>
-</body></html>
+<footer><div class="wrap"><img src="8-qlogorev.webp" alt="Quayline"><span>&copy; 2026 Quayline. RFQ triage and quote drafts for export manufacturers.</span></div></footer>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nav=$('#nav'),prog=$('#prog'),seq=$('#how'),caps=[...document.querySelectorAll('.cap')],bars=[...document.querySelectorAll('.dots b')];
+const sC=$('#sChaos'),sS=$('#sSorted'),sM=$('#sMasco'),fch=$('#fchaos'),mas=$('#mascot');
+let ticking=false;
+function frame(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(y/h*100)+'%';
+  nav.classList.toggle('solid',y>40);
+  if(y<innerHeight*1.2){ fch.style.transform='translate3d(0,'+(y*.25)+'px,0) rotate('+(y*.01)+'deg)'; mas.parentNode.style.transform='translate3d(0,'+(y*-.08)+'px,0)'; }
+  const r=seq.getBoundingClientRect(), total=seq.offsetHeight-innerHeight, p=clamp(-r.top/total,0,1);
+  if(!reduce){
+    const out=ss(.22,.5,p), inn=ss(.42,.7,p);
+    sC.style.opacity=1-out; sC.style.transform='scale('+(1-.25*out)+') rotate('+(-8*out)+'deg) translateY('+(-30*out)+'px)';
+    sS.style.opacity=inn; sS.style.transform='scale('+(.85+.15*inn)+') translateY('+(40*(1-inn))+'px)';
+    const mm=ss(.68,.88,p); sM.style.opacity=mm; sM.style.transform='translateY('+(60*(1-mm))+'px) scale('+(.8+.2*mm)+')';
+  } else {sC.style.opacity=0;sS.style.opacity=1;sM.style.opacity=1}
+  const idx=p<.33?0:p<.66?1:2;
+  caps.forEach((c,i)=>c.classList.toggle('on',i===idx));
+  bars.forEach((b,i)=>b.style.transform='scaleX('+clamp(p*3-i,0,1)+')');
+  ticking=false;
+}
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',frame);frame();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const f=$('#form'),note=$('#note');
+f.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  if(f.action.indexOf('FORM_ID')>-1){note.textContent='The request form is being connected. Please check back shortly.';return}
+  note.textContent='Sending...';
+  try{const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(r.ok){f.reset();note.textContent='Thank you. We will reply within one working day.'}else{note.textContent='Something went wrong. Please try again.'}}
+  catch(e){note.textContent='Something went wrong. Please try again.'}
+});
+})();
+</script>
+</body>
+</html>
