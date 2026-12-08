@@ -82,6 +82,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <aside class="panel inbox">
     <h2>Inbox</h2><p class="sub">Paste an RFQ or pick one below.</p>
     <div class="mails" id="mails"></div>
+    <button class="btn" id="gconn" style="width:100%;margin-bottom:9px">Connect Gmail (read-only)</button><div id="gstat" class="sub" style="margin-bottom:9px"></div>
     <button class="new-btn" id="newBtn">+ Paste a new inquiry</button>
     <div class="mascotbox"><img src="../1-qmascot.webp" alt=""><p>You set every price and you press send. Quayline only sorts and drafts.</p></div>
   </aside>
@@ -95,9 +96,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div id="out"></div>
   </main>
 </div>
+<section class="panel card" style="max-width:1320px;margin:0 auto 50px;width:calc(100% - 40px)" id="privacy"><h3>Privacy</h3>
+<p class="note" style="font-size:14px;color:var(--text)">Quayline Desk runs entirely in your browser. When you press Connect Gmail, Google asks for read-only access (view messages and settings). We cannot send, delete or change anything in your mailbox. Your emails are read straight from Google into this page, parsed on your device, and are never uploaded to or stored on any Quayline server (we do not run one). Prices and notes you type are kept only in this browser's local storage. Press Disconnect, or remove access any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. See the <a href="privacy.html">full privacy note</a>.</p></section>
 <div class="toast" id="toast"></div>
 <script>
-const SAMPLES=[
+let GMAIL=[];const SAMPLES=[
 {id:1,from:"Daniel Weber <d.weber@autoteile-nord.example>",subj:"RFQ brake discs for Q3",body:`Hello,
 
 We are a distributor in Hamburg and need a quote for:
@@ -134,7 +137,7 @@ const MATS=["grey cast iron","cast iron","stainless steel","aluminium","aluminum
 const STDS=["ISO 9001","TS 16949","IATF 16949","ISO 14001","RoHS","REACH","PPAP","ASTM [A-Z0-9-]+","DIN [0-9A-Z-]+","ECE R[0-9]+"];
 const FIN=["zinc coated","zinc plated","powder coat(?:ed|ing)?","anodi[sz]ed|anodi[sz]ing","chrome plated","black oxide","e-?coat(?:ed)?"];
 const num=s=>parseInt(String(s).replace(/,/g,""),10);
-function extract(t){
+function extract(t,src){src=src||cur;
   const lines=t.split(/\n/).map(s=>s.trim()).filter(Boolean);
   const items=[];
   for(const l of lines){
@@ -158,8 +161,8 @@ function extract(t){
   const draw=/(drawing|\.dwg|\bdwg\b|\bstep\b|\.pdf|\(pdf\)|datasheet|spec sheet)/i.test(t);
   const pack=(t.match(/(pallets?|export cartons?|cartons?|wooden cases?)/gi)||[]);
   const sig=lines.slice(-2);
-  const em=(cur&&cur.from.match(/<([^>]+)>/)||[])[1]||"";
-  let name=(cur&&cur.from.split("<")[0].trim())||"",co="";
+  const em=(src&&src.from.match(/<([^>]+)>/)||[])[1]||(src&&src.from.match(/[^\s<>]+@[^\s<>]+/)||[])[0]||"";
+  let name=(src&&src.from.split("<")[0].replace(/"/g,"").trim())||"",co="";
   const lastLine=lines[lines.length-1]||"";
   if(lastLine.includes(",")&&!/^[a-z]/.test(lastLine))co=lastLine.split(",").slice(-1)[0].trim();
   else if(/(GmbH|S\.L\.|Co\.|Ltd|Inc|LLC|S\.A\.)/.test(lastLine))co=lastLine;
@@ -183,11 +186,14 @@ function flags(x){
   return f;
 }
 const fmt=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-function status(s){const x=extract(s.body);return flags(x).some(a=>a[0]=="need")?"warn":"ok"}
+function status(s){const x=extract(s.body,s);return flags(x).some(a=>a[0]=="need")?"warn":"ok"}
+const ALL=()=>GMAIL.concat(SAMPLES);
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function renderMails(){
-  $("#mails").innerHTML=SAMPLES.map(s=>{const st=s.done?status(s):"new";
-   return `<button class="mail ${cur&&cur.id===s.id?"on":""}" data-id="${s.id}"><b>${s.from.split("<")[0].trim()}</b><small>${s.subj}</small><span class="chip ${st}">${st=="ok"?"Ready to quote":st=="warn"?"Needs info":"New"}</span></button>`}).join("")
+  $("#mails").innerHTML=(GMAIL.length?'<p class="sub" style="margin:0 0 8px">Your Gmail (read-only, this browser only)</p>':"")+GMAIL.map(mailBtn).join("")+(GMAIL.length?'<p class="sub" style="margin:6px 0 8px">Samples</p>':"")+SAMPLES.map(mailBtn).join("")
 }
+function mailBtn(s){const st=s.done?status(s):"new";
+   return `<button class="mail ${cur&&cur.id===s.id?"on":""}" data-id="${s.id}"><b>${esc(s.from.split("<")[0].replace(/"/g,"").trim()||s.from)}</b><small>${esc(s.subj)}</small><span class="chip ${st}">${st=="ok"?"Ready to quote":st=="warn"?"Needs info":"New"}</span></button>`}
 function renderSteps(){
   const n=["Inquiry","Specs","Gaps","Quote"];
   $("#steps").innerHTML=n.map((t,i)=>`<div class="step ${stage>=i?"on":""}"><i>${i+1}</i>${t}</div>`).join("")
@@ -195,7 +201,7 @@ function renderSteps(){
 function run(){
   const t=$("#raw").value.trim();
   if(!t){toast("Paste an inquiry first");return}
-  const x=extract(t),f=flags(x);
+  const x=extract(t,cur),f=flags(x);
   const key="qdesk-prices-"+btoa(unescape(encodeURIComponent(t))).slice(0,40);
   let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
   state={x,f,key,price:saved.price||[],lead:saved.lead||"",valid:saved.valid||"30"};
@@ -262,12 +268,51 @@ function update(){
   $("#mailto").href=`mailto:${x.email||""}?subject=${sub}&body=${encodeURIComponent(b)}`;
 }
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
-function pick(id){cur=SAMPLES.find(s=>s.id==id);$("#raw").value=cur.body;$("#srcTag").textContent=cur.subj;stage=0;renderSteps();renderMails();$("#out").innerHTML=""}
+function pick(id){cur=ALL().find(s=>String(s.id)==id);$("#raw").value=cur.body;$("#srcTag").textContent=cur.subj;stage=0;renderSteps();renderMails();$("#out").innerHTML=""}
 $("#mails").onclick=e=>{const b=e.target.closest(".mail");if(b)pick(b.dataset.id)};
 $("#newBtn").onclick=()=>{cur=null;$("#raw").value="";$("#srcTag").textContent="pasted";$("#out").innerHTML="";stage=0;renderSteps();renderMails();$("#raw").focus()};
 $("#clear").onclick=$("#newBtn").onclick;
 $("#run").onclick=()=>{if(!cur)cur={id:0,from:"",subj:"Your inquiry",body:""};run()};
 $("#raw").oninput=()=>{if(cur&&cur.id)cur=null;renderMails()};
+
+const CLIENT_ID="774374981643-rg7tuqikfbhaiie8tbqt5fbq92l0ij13.apps.googleusercontent.com";
+let tokClient=null,gtoken=null;
+function loadGsi(){return new Promise((res,rej)=>{if(window.google&&google.accounts)return res();const e=document.createElement("script");e.src="https://accounts.google.com/gsi/client";e.onload=res;e.onerror=()=>rej(new Error("Could not load Google sign-in"));document.head.appendChild(e)})}
+function b64(s){s=s.replace(/-/g,"+").replace(/_/g,"/");try{return decodeURIComponent(escape(atob(s)))}catch(e){try{return atob(s)}catch(_){return ""}}}
+function bodyText(p){
+  if(!p)return "";
+  if(p.mimeType==="text/plain"&&p.body&&p.body.data)return b64(p.body.data);
+  if(p.parts){for(const q of p.parts){const t=bodyText(q);if(t)return t}}
+  if(p.mimeType==="text/html"&&p.body&&p.body.data){return b64(p.body.data).replace(/<style[\s\S]*?<\/style>/gi,"").replace(/<br\s*\/?>|<\/p>|<\/div>|<\/tr>/gi,"\n").replace(/<[^>]+>/g,"").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\n{3,}/g,"\n\n")}
+  return "";
+}
+async function gapi(path){const r=await fetch("https://gmail.googleapis.com/gmail/v1/users/me/"+path,{headers:{Authorization:"Bearer "+gtoken}});if(!r.ok)throw new Error("Gmail "+r.status);return r.json()}
+async function fetchMail(){
+  $("#gstat").textContent="Reading your inbox...";
+  const q=encodeURIComponent("in:inbox newer_than:90d (RFQ OR quote OR quotation OR inquiry OR enquiry OR \"price request\" OR \"request for quotation\")");
+  const list=await gapi("messages?maxResults=12&q="+q);
+  const out=[];
+  for(const m of (list.messages||[])){
+    const d=await gapi("messages/"+m.id+"?format=full");
+    const h=n=>((d.payload.headers||[]).find(x=>x.name.toLowerCase()===n)||{}).value||"";
+    const txt=bodyText(d.payload).replace(/\r/g,"").split(/\n>|\nOn .* wrote:/)[0].trim();
+    if(txt)out.push({id:"g"+m.id,from:h("from"),subj:h("subject")||"(no subject)",body:txt});
+  }
+  GMAIL=out;renderMails();
+  $("#gstat").textContent=out.length?("Connected. "+out.length+" matching emails read in this browser."):"Connected. No matching RFQ-style emails in the last 90 days.";
+  $("#gconn").textContent="Disconnect Gmail";
+}
+async function gconnect(){
+  if(gtoken){ // disconnect
+    try{google.accounts.oauth2.revoke(gtoken,()=>{})}catch(e){}
+    gtoken=null;GMAIL=[];renderMails();$("#gstat").textContent="Disconnected. Nothing was stored.";$("#gconn").textContent="Connect Gmail (read-only)";return}
+  try{await loadGsi()}catch(e){toast(e.message);return}
+  tokClient=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:"https://www.googleapis.com/auth/gmail.readonly",
+    callback:async r=>{if(r.error){$("#gstat").textContent="Sign-in cancelled or blocked: "+r.error;return}
+      gtoken=r.access_token;try{await fetchMail()}catch(e){$("#gstat").textContent="Could not read Gmail: "+e.message}}});
+  tokClient.requestAccessToken({prompt:""});
+}
+$("#gconn").onclick=gconnect;
 renderMails();renderSteps();
 $("#out").innerHTML='<div class="panel empty"><img src="../3-qsorted.webp" alt=""><p>Pick an inquiry on the left, or paste your own, then press Triage.</p></div>';
 </script>
