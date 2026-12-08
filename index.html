@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quayline | RFQ triage and quote drafts for export manufacturers</title>
+<meta name="description" content="Quayline sorts your new RFQ emails every day, pulls the specs from each one, flags what is missing and drafts the quote. You set the price and you send it.">
+<link rel="icon" href="4-favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2E4A;--paper:#F7F1EA;--amber:#D1872A;--ink:#1c2b3a;--mut:#5b6a78;--line:#e3d9cc}
+*{box-sizing:border-box;margin:0}
+body{font:400 17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;color:var(--navy);line-height:1.12;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(247,241,234,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+header img{height:36px}
+nav{display:flex;gap:26px;align-items:center;font-size:15px}
+nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:var(--navy)}
+.btn{display:inline-block;background:var(--navy);color:#fff!important;padding:13px 24px;border-radius:8px;text-decoration:none;font-weight:600;font-size:16px;border:2px solid var(--navy)}
+.btn:hover{background:#0b2238}
+.btn.ghost{background:transparent;color:var(--navy)!important}
+nav .btn{padding:9px 18px;font-size:15px;color:#fff}
+.hero{padding:72px 0 56px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:600;margin-bottom:16px}
+h1{font-size:clamp(36px,5vw,58px);margin-bottom:20px}
+.hero p.lead{font-size:19px;color:var(--mut);max-width:520px;margin-bottom:28px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero img{border-radius:14px;box-shadow:0 24px 50px -24px rgba(15,46,74,.45)}
+section{padding:72px 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+.sub{color:var(--mut);max-width:620px;margin-bottom:44px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.card img{border-radius:12px;margin-bottom:18px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.card .n{font-family:Fraunces,serif;color:var(--amber);font-weight:700;font-size:15px;letter-spacing:.08em}
+.card h3{font-size:22px;margin:4px 0 8px}
+.card p{color:var(--mut);font-size:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+ul.ticks{list-style:none;padding:0;margin-top:18px}
+ul.ticks li{padding:9px 0 9px 32px;position:relative;border-bottom:1px solid var(--line)}
+ul.ticks li:before{content:"";position:absolute;left:4px;top:17px;width:12px;height:7px;border-left:3px solid var(--amber);border-bottom:3px solid var(--amber);transform:rotate(-45deg)}
+.split img{border-radius:14px;box-shadow:0 24px 50px -24px rgba(15,46,74,.4)}
+.price{background:var(--navy);color:#fff;border-radius:18px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.price h2{color:#fff}
+.price .big{font-family:Fraunces,serif;font-size:64px;font-weight:700;line-height:1}
+.price .big small{font-size:20px;font-weight:600;opacity:.8}
+.price p{color:#cfd9e3}
+.price ul{list-style:none;padding:0;color:#e6edf3}
+.price li{padding:6px 0 6px 26px;position:relative}
+.price li:before{content:"";position:absolute;left:2px;top:14px;width:10px;height:6px;border-left:2.5px solid #E8A048;border-bottom:2.5px solid #E8A048;transform:rotate(-45deg)}
+.price .btn{background:var(--amber);border-color:var(--amber);color:#0b2238!important;margin-top:22px}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:18px}
+.faq p{color:var(--mut);margin-top:10px;max-width:760px}
+.final{text-align:center}
+.final .sub{margin:0 auto 28px}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+footer img{height:28px}
+@media(max-width:860px){
+ .hero .wrap,.split,.price{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr}
+ .hero{padding:40px 0 32px}section{padding:52px 0}
+ nav a:not(.btn){display:none}
+ .price{padding:30px 22px}.price .big{font-size:52px}
+ .split .first{order:-1}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <a href="#top"><img src="10-lockup-h.png" alt="Quayline"></a>
+ <nav><a href="#how">How it works</a><a href="#pilot">Pilot</a><a href="#faq">FAQ</a><a class="btn" href="#contact">Start a pilot</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+ <div>
+  <div class="eyebrow">RFQ desk for export manufacturers</div>
+  <h1>Every inquiry sorted. Every quote drafted.</h1>
+  <p class="lead">Each day we go through your new RFQ emails, pull the specs out of every one, flag what the buyer forgot to say, and hand you a quote draft. You set the price. You press send.</p>
+  <div class="cta"><a class="btn" href="#contact">Start a 2-week pilot</a><a class="btn ghost" href="#how">See how it works</a></div>
+ </div>
+ <img src="5-hero.jpg" alt="A quiet harbor quay at dawn with a paper document resting at the water edge" width="1100" height="730">
+</div></div>
+
+<section id="how" class="alt"><div class="wrap">
+ <h2>One daily routine, three clear steps</h2>
+ <p class="sub">Quayline is a service, not software to learn. Forward or share your inquiry inbox and the work arrives ready to review.</p>
+ <div class="steps">
+  <div class="card"><img src="8-inbox.jpg" alt="Incoming letters sorted into labelled trays" loading="lazy"><div class="n">01</div><h3>Sort</h3><p>New inquiries are separated from spam, follow-ups and repeat buyers, then ranked so the serious ones are on top.</p></div>
+  <div class="card"><img src="3-extract.jpg" alt="A document with highlighted specifications and a flag on a missing field" loading="lazy"><div class="n">02</div><h3>Extract and flag</h3><p>Product, quantity, material, size, target price, delivery terms and destination are pulled from every email. Anything missing is flagged, with a ready question for the buyer.</p></div>
+  <div class="card"><img src="13-quote.jpg" alt="A finished quote sheet with a pen resting on it" loading="lazy"><div class="n">03</div><h3>Draft the quote</h3><p>A quote draft built from your own price list and terms lands in your queue. You review it, set the final price and send it yourself.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap split">
+ <div>
+  <h2>Faster replies win the order</h2>
+  <p class="sub" style="margin-bottom:0">Buyers send the same inquiry to many factories. The ones who answer first, with complete numbers, get the next conversation.</p>
+  <ul class="ticks">
+   <li>A same-day first reply on every serious inquiry</li>
+   <li>No more digging through threads for the missing spec</li>
+   <li>Consistent quote format, in your terms and your currency</li>
+   <li>Your price and your send button, always</li>
+  </ul>
+ </div>
+ <img class="first" src="13-quote.jpg" alt="A quote sheet ready to be signed" loading="lazy">
+</div></section>
+
+<section id="pilot" class="alt"><div class="wrap">
+ <div class="price">
+  <div>
+   <div class="eyebrow">Pilot</div>
+   <h2>Try it on your real inbox for two weeks</h2>
+   <p>Up to 20 RFQs handled end to end. If it does not save you time, you stop and owe nothing more.</p>
+  </div>
+  <div>
+   <div class="big">$99 <small>for 2 weeks</small></div>
+   <ul style="margin-top:18px"><li>Up to 20 RFQs</li><li>Daily sorted list with specs extracted</li><li>Missing-information flags with suggested questions</li><li>Quote drafts for you to price and send</li></ul>
+   <a class="btn" href="#contact">Start a pilot</a>
+  </div>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+ <h2>Questions factories ask</h2>
+ <p class="sub">Short answers. Write to us if yours is missing.</p>
+ <details><summary>Who sets the final price?</summary><p>You do. Quayline drafts from the price list and terms you give us. Nothing is priced or sent on your behalf.</p></details>
+ <details><summary>Does Quayline email my buyers?</summary><p>No. You send every quote and every reply from your own mailbox. We prepare the drafts and the questions.</p></details>
+ <details><summary>What do you need from me?</summary><p>Access to the inbox where inquiries arrive (or forwarded copies), a current price list, and your standard terms: MOQ, lead time, payment, Incoterms.</p></details>
+ <details><summary>Which products and markets does it suit?</summary><p>Made-to-spec and catalogue products where buyers ask for quantities, materials and dimensions by email. If your RFQs are mostly one-line questions, tell us and we will say honestly whether it fits.</p></details>
+ <details><summary>What happens after two weeks?</summary><p>You decide. Continue, change the scope, or stop. There is no contract to cancel.</p></details>
+ <details><summary>Is my inbox kept private?</summary><p>Inquiry content is used only to prepare your drafts. We do not share it, and you can end access at any time.</p></details>
+</div></section>
+
+<section id="contact" class="alt final"><div class="wrap">
+ <h2>Send us three recent RFQs</h2>
+ <p class="sub">Email three real inquiries (remove anything you prefer to keep private) and we will return the sorted, extracted and drafted versions so you can judge the work before the pilot starts.</p>
+ <a class="btn" href="mailto:toniadreal11@gmail.com?subject=Quayline%20pilot&body=Company%3A%0AProducts%3A%0ARFQs%20per%20week%3A">Email Quayline</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <img src="10-lockup-h.png" alt="Quayline">
+ <div>RFQ triage and quote drafts for export manufacturers. &copy; 2026 Quayline</div>
+</div></footer>
+</body></html>
