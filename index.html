@@ -135,6 +135,19 @@ footer img{height:30px;width:auto}
 }
 @media(max-width:560px){.scrollcue{display:none}.steps{grid-template-columns:1fr}.hero h1{font-size:46px}.nav-cta{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+.price{background:var(--ink);color:#fff}
+.price .sh h2{color:#fff}.price .sh p{color:var(--pale)}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px;margin:0 auto}
+.pc{background:rgba(255,255,255,.06);border:1px solid rgba(168,216,176,.28);border-radius:22px;padding:36px 32px}
+.pc.pop{background:var(--paper);color:var(--ink);border-color:var(--lime)}
+.pc .tag{font:700 13px Archivo;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.pc.pop .tag{color:var(--forest)}
+.pc .amt{font-size:56px;font-weight:700;line-height:1;margin:14px 0 4px}.pc .amt small{font-size:18px;font-weight:500;opacity:.7}
+.pc ul{list-style:none;padding:0;margin:22px 0 28px}.pc li{padding:9px 0;border-top:1px solid rgba(168,216,176,.2)}
+.pc.pop li{border-color:rgba(4,65,35,.15)}
+.pnote{text-align:center;color:var(--pale);max-width:640px;margin:30px auto 0;font-size:15px}
+@media(max-width:700px){.pg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -200,6 +213,17 @@ footer img{height:30px;width:auto}
       <div class="row rv d1"><b>2</b><div><h3>Nothing sends itself</h3><p>No email goes to a buyer unless you send it.</p></div></div>
       <div class="row rv d2"><b>3</b><div><h3>Built for parts exporters</h3><p>Part numbers, cross references, fitment and MOQs are the language of the work.</p></div></div>
     </div>
+  </div>
+</section>
+
+<section class="pad price" id="pricing">
+  <div class="wrap">
+    <div class="sh rv" style="text-align:center;margin-left:auto;margin-right:auto"><h2>Simple plans. Early access.</h2><p>The desk app is in early access. Request access and we will add your mailbox as the next seats open.</p></div>
+    <div class="pg">
+      <div class="pc rv"><div class="tag">Solo</div><div class="amt">$47<small> / month</small></div><ul><li>100 inquiries a month</li><li>1 mailbox</li><li>Specs pulled out, gaps flagged</li><li>Draft quotes, price always yours</li></ul><a class="btn" href="#contact">Request early access</a></div>
+      <div class="pc pop rv d1"><div class="tag">Team</div><div class="amt">$127<small> / month</small></div><ul><li>500 inquiries a month</li><li>3 mailboxes</li><li>Shared quote history</li><li>Draft quotes, price always yours</li></ul><a class="btn dark" href="#contact">Request early access</a></div>
+    </div>
+    <p class="pnote">Early access only. Nothing to buy yet and no payment is taken on this site. Your email is read in your browser and never stored on our servers.</p>
   </div>
 </section>
 
