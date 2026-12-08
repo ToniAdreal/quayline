@@ -167,6 +167,14 @@ body{background:var(--ink);color:#fff}
 .btn.pp{margin-top:6px}
 .fine{color:var(--pale);font-size:14px;margin-top:22px}
 .back{color:var(--lime);text-decoration:none;font-weight:600}
+.bank{margin-top:18px}
+.bank h4{font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:22px 0 6px;color:var(--ink)}
+.bank dl{border:1.5px solid rgba(4,65,35,.2);border-radius:16px;padding:6px 18px}
+.bank dl div{padding:12px 0;border-bottom:1px solid rgba(4,65,35,.12)}
+.bank dl div:last-child{border-bottom:0}
+.bank dt{font-size:13px;color:var(--muted)}
+.bank dd{margin:2px 0 0;font-size:17px;font-weight:600;color:var(--ink);word-break:break-all;font-family:ui-monospace,Menlo,monospace}
+.bank dd.t{font-family:inherit;word-break:normal}
 @media(max-width:620px){.opts{grid-template-columns:1fr}}
 </style>
 </head>
@@ -179,7 +187,7 @@ body{background:var(--ink);color:#fff}
   <div class="steps2">
     <div class="st"><b>1</b><p><strong>Request access.</strong> Use the form on the main page and tell us which plan you want.</p></div>
     <div class="st"><b>2</b><p><strong>We confirm by email.</strong> We confirm your plan, the amount and your mailbox setup.</p></div>
-    <div class="st"><b>3</b><p><strong>Pay by PayPal.</strong> Use the button below and put your work email in the note, so we can match it.</p></div>
+    <div class="st"><b>3</b><p><strong>Pay by PayPal or bank transfer.</strong> Use the button or the bank details below. Put your work email in the note or payment reference, so we can match it.</p></div>
   </div>
   <div class="box">
     <h3>PayPal</h3>
@@ -191,6 +199,14 @@ body{background:var(--ink);color:#fff}
     <a class="btn dark pp" href="https://paypal.me/Kevenpro/47USD" rel="noopener">Pay $47 with PayPal (Solo)</a>
     <a class="btn dark pp" href="https://paypal.me/Kevenpro/127USD" rel="noopener">Pay $127 with PayPal (Team)</a>
     <p class="fine" style="color:var(--muted)">Opens PayPal.Me. Add your work email in the note.</p>
+  </div>
+  <div class="box bank">
+    <h3>Bank transfer</h3>
+    <p>Pay by bank transfer once we have confirmed your plan and amount by email. Put your work email as the payment reference.</p>
+    <h4>Within the UK</h4>
+    <dl><div><dt>Name of the account</dt><dd class="t">Jiaxi Zhao</dd></div><div><dt>Sort code</dt><dd>04-00-01</dd></div><div><dt>Account number</dt><dd>00671606</dd></div><div><dt>Bank name</dt><dd class="t">IFAST GLOBAL BANK LIMITED</dd></div></dl>
+    <h4>International</h4>
+    <dl><div><dt>Name of the account</dt><dd class="t">Jiaxi Zhao</dd></div><div><dt>IBAN</dt><dd>GB46EZYR04000100671606</dd></div><div><dt>BIC/SWIFT</dt><dd>EZYRGB2LDPB</dd></div><div><dt>Bank name</dt><dd class="t">IFAST GLOBAL BANK LIMITED</dd></div><div><dt>Bank address</dt><dd class="t">iFAST Global Bank Limited, SQB, 77 Marsh Wall, London E14 9SH</dd></div></dl>
   </div>
   <p class="fine">Plans are billed monthly by hand for now: each month we send a reminder and you pay again. Early access, cancel any time by email. Your inbox is read in your browser and never stored on our servers.</p>
 </div>
