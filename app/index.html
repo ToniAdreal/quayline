@@ -135,7 +135,7 @@ const $=s=>document.querySelector(s);
 let cur=null,stage=0,state={};
 const MATS=["grey cast iron","cast iron","stainless steel","aluminium","aluminum","steel","brass","copper","rubber","nylon","plastic"];
 const STDS=["ISO 9001","TS 16949","IATF 16949","ISO 14001","RoHS","REACH","PPAP","ASTM [A-Z0-9-]+","DIN [0-9A-Z-]+","ECE R[0-9]+"];
-const FIN=["zinc coated","zinc plated","powder coat(?:ed|ing)?","anodi[sz]ed|anodi[sz]ing","chrome plated","black oxide","e-?coat(?:ed)?"];
+const FIN=["zinc coated","zinc plated","powder coat(?:ed|ing)?","anodi[sz]ed|anodi[sz]ing","chrome plated","black oxide","e-?coat(?:ed)?","black (?:coated|painted|paint|coating)","painted","galvani[sz]ed"];
 const num=s=>parseInt(String(s).replace(/,/g,""),10);
 function extract(t,src){src=src||cur;
   const lines=t.split(/\n/).map(s=>s.trim()).filter(Boolean);
@@ -149,6 +149,8 @@ function extract(t,src){src=src||cur;
     else if((m=l.match(/\bfor\s+(.+?)[,.]?\s+(?:around|about|approx\.?)\s+(\d[\d,]*)\s*(?:pcs|pieces|units|sets)/i))){d=m[1];q=num(m[2])}
     if(d&&q){d=d.replace(/\.$/,"").trim();items.push({desc:d.charAt(0).toUpperCase()+d.slice(1),qty:q})}
   }
+  if(!items.length){const pm=t.match(/^\s*(?:part\s*(?:number|no\.?|#)|item|product)\s*:\s*(.+)$/im),qm=t.match(/^\s*(?:quantity|qty|order quantity)\s*:\s*(\d[\d,]*)/im);
+    if(pm&&qm)items.push({desc:pm[1].trim().replace(/\.$/,""),qty:num(qm[1])})}
   const low=t.toLowerCase();
   const inco=(t.match(/\b(FOB|CIF|CFR|EXW|FCA|DDP|DAP)\b\s*([A-Z][a-z]+(?: [A-Z][a-z]+)?)?/)||[]);
   let dest=inco[2]||"";
