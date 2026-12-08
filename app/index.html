@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quayline Desk | RFQ triage and quote drafts</title>
+<link rel="icon" type="image/png" href="../11-qfavicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--forest:#044123;--ink:#012F12;--pale:#A8D8B0;--lime:#BDF888;--paper:#F4F7F2;--text:#0B1A12;--muted:#4d6154;--red:#e0523f;--amber:#f0b429;--line:#d5e0d6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;color:var(--text);background:var(--paper);line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.cond{font-family:"Archivo Narrow",Archivo,Impact,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+button{font:inherit;cursor:pointer}
+.top{background:linear-gradient(110deg,var(--ink),var(--forest));color:#fff;position:sticky;top:0;z-index:20}
+.top .in{max-width:1320px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.top img{height:28px}
+.top .tag{font:600 12px Archivo;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.top a{color:#fff;text-decoration:none;font-size:14px;opacity:.8}
+.app{max-width:1320px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px}
+.inbox{padding:16px;position:sticky;top:84px}
+.inbox h2{font-size:24px;text-transform:uppercase;margin-bottom:4px}
+.inbox .sub{font-size:13px;color:var(--muted);margin-bottom:14px}
+.mail{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);border-radius:14px;padding:11px 12px;margin-bottom:9px;display:block;transition:transform .2s,border .2s,box-shadow .2s}
+.mail:hover{transform:translateY(-2px)}
+.mail.on{border-color:var(--forest);box-shadow:0 0 0 3px rgba(4,65,35,.12);background:#fff}
+.mail b{display:block;font-size:14px}
+.mail small{display:block;color:var(--muted);font-size:12px;margin:2px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-block;font:600 11px Archivo;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.chip.ok{background:var(--lime);color:var(--ink)}.chip.warn{background:#fde7a8;color:#6b4a00}.chip.new{background:#e6ece6;color:var(--muted)}
+.new-btn{width:100%;border:1.5px dashed var(--forest);background:transparent;color:var(--forest);border-radius:14px;padding:11px;font-weight:600}
+.mascotbox{margin-top:14px;display:flex;gap:10px;align-items:center;background:var(--forest);color:#fff;border-radius:16px;padding:8px 12px}
+.mascotbox img{width:64px;flex:none}
+.mascotbox p{font-size:12.5px;line-height:1.35}
+.main{display:grid;gap:18px}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:8px;font:600 13px Archivo;color:var(--muted)}
+.step i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#e1e9e1;display:grid;place-items:center;font-size:12px}
+.step.on{color:var(--ink)}.step.on i{background:var(--lime)}
+.step+.step::before{content:"";width:28px;height:2px;background:var(--line);margin-right:6px}
+.card{padding:20px}
+.card h3{font-size:22px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.card h3 em{font-style:normal;font:600 11px Archivo;background:var(--forest);color:#fff;border-radius:999px;padding:3px 10px;letter-spacing:.06em}
+textarea,input{width:100%;font:15px Archivo,sans-serif;padding:11px 13px;border:1.5px solid #cfdacf;border-radius:12px;background:var(--paper);color:var(--text)}
+textarea{min-height:190px;resize:vertical;line-height:1.5}
+textarea:focus,input:focus{outline:0;border-color:var(--forest);box-shadow:0 0 0 4px rgba(4,65,35,.12)}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--lime);color:var(--ink);border:0;border-radius:999px;padding:11px 22px;font-weight:600}
+.btn:hover{box-shadow:0 8px 20px rgba(189,248,136,.5)}
+.btn.dark{background:var(--forest);color:#fff}.btn.line{background:transparent;box-shadow:inset 0 0 0 1.5px var(--forest);color:var(--forest)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.facts{display:grid;grid-template-columns:130px 1fr;gap:0;font-size:14px}
+.facts div{padding:8px 0;border-bottom:1px solid #ecf1ec}
+.facts .k{color:var(--muted);font-weight:500}
+.facts .v{font-weight:600}
+.facts .miss{color:#a8321f;font-weight:600}
+.flag{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;margin-bottom:8px;font-size:14px}
+.flag.need{background:#fdeceA;background:#fdece9;color:#7a2416}.flag.info{background:#fff6dc;color:#6b4a00}.flag.good{background:#eaf8dc;color:var(--ink)}
+.flag b{display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font:600 11px Archivo;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:6px 8px}
+td{padding:6px 8px;border-top:1px solid #ecf1ec;vertical-align:middle}
+td input{padding:8px 10px;border-radius:10px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 14px;background:var(--forest);color:#fff;border-radius:14px}
+.tot b{font:700 26px "Archivo Narrow"}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+.draft{white-space:pre-wrap;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px;font-size:14px;line-height:1.55;min-height:200px}
+.stage{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s}.stage.show{opacity:1;transform:none}
+.empty{text-align:center;padding:50px 20px;color:var(--muted)}
+.empty img{width:200px;margin:0 auto 10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(30px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;opacity:0;transition:.3s;z-index:40;font-size:14px}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(max-width:960px){.app{grid-template-columns:1fr}.inbox{position:static}.grid2{grid-template-columns:1fr}.top .tag{display:none}.mails{display:grid;grid-template-columns:1fr 1fr;gap:0 9px}}
+@media(max-width:560px){.mails{grid-template-columns:1fr}.facts{grid-template-columns:105px 1fr}.card{padding:15px}th:nth-child(4),td:nth-child(4){display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><img src="../8-qlogorev.webp" alt="Quayline"><span class="tag">Desk &middot; early build</span><a href="../">Back to site</a></div></header>
+<div class="app">
+  <aside class="panel inbox">
+    <h2>Inbox</h2><p class="sub">Paste an RFQ or pick one below.</p>
+    <div class="mails" id="mails"></div>
+    <button class="new-btn" id="newBtn">+ Paste a new inquiry</button>
+    <div class="mascotbox"><img src="../1-qmascot.webp" alt=""><p>You set every price and you press send. Quayline only sorts and drafts.</p></div>
+  </aside>
+  <main class="main">
+    <div class="steps" id="steps"></div>
+    <section class="panel card" id="src">
+      <h3>1. Inquiry <em id="srcTag">paste or pick</em></h3>
+      <textarea id="raw" placeholder="Paste the inquiry email here..."></textarea>
+      <div class="row"><button class="btn" id="run">Triage this inquiry</button><button class="btn line" id="clear">Clear</button></div>
+    </section>
+    <div id="out"></div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const SAMPLES=[
+{id:1,from:"Daniel Weber <d.weber@autoteile-nord.example>",subj:"RFQ brake discs for Q3",body:`Hello,
+
+We are a distributor in Hamburg and need a quote for:
+
+2,000 pcs front brake disc, ventilated, 280mm, grey cast iron, for VW Golf 7. Zinc coated.
+1,500 pcs rear brake disc, solid, 232mm, grey cast iron.
+
+Quality to ISO 9001 and TS 16949 please. Drawing attached (PDF).
+Price FOB Ningbo, payment by T/T 30%. Need delivery by 15 October 2027.
+
+Best regards,
+Daniel Weber
+Purchasing Manager, Autoteile Nord GmbH`},
+{id:2,from:"Marta Ruiz <marta@recambios-sur.example>",subj:"Price request - water pumps",body:`Hi team,
+
+Please send your best price for water pumps, aluminium housing, around 800 units. Need them soon. Can you ship to Valencia?
+
+Thanks,
+Marta Ruiz
+Recambios Sur S.L.`},
+{id:3,from:"Kenji Mori <kmori@tokyo-parts.example>",subj:"Quote: wheel hub bearings",body:`Dear Sir,
+
+Request for quotation:
+Wheel hub bearing, 5-bolt, steel, 1,200 pcs
+Tie rod end, steel, zinc plated x 3000
+CIF Yokohama, L/C at sight. Required delivery within 8 weeks. Packed on pallets, export cartons.
+Standard: ISO 9001, RoHS. See attached DWG.
+
+Kenji Mori
+Procurement, Tokyo Parts Co.`}];
+const $=s=>document.querySelector(s);
+let cur=null,stage=0,state={};
+const MATS=["grey cast iron","cast iron","stainless steel","aluminium","aluminum","steel","brass","copper","rubber","nylon","plastic"];
+const STDS=["ISO 9001","TS 16949","IATF 16949","ISO 14001","RoHS","REACH","PPAP","ASTM [A-Z0-9-]+","DIN [0-9A-Z-]+","ECE R[0-9]+"];
+const FIN=["zinc coated","zinc plated","powder coat(?:ed|ing)?","anodi[sz]ed|anodi[sz]ing","chrome plated","black oxide","e-?coat(?:ed)?"];
+const num=s=>parseInt(String(s).replace(/,/g,""),10);
+function extract(t){
+  const lines=t.split(/\n/).map(s=>s.trim()).filter(Boolean);
+  const items=[];
+  for(const l of lines){
+    let m=l.match(/^(?:(\d[\d,]*)\s*(?:pcs|pieces|units|sets|pc)\.?\s*(?:of\s+)?)(.+)$/i);
+    let q,d;
+    if(m){q=num(m[1]);d=m[2]}
+    else if((m=l.match(/^(.+?)\s*[x\u00d7]\s*(\d[\d,]*)\s*(?:pcs|pieces|units)?\.?$/i))){d=m[1];q=num(m[2])}
+    else if((m=l.match(/^(.+?),\s*(\d[\d,]*)\s*(?:pcs|pieces|units|sets)\.?$/i))){d=m[1];q=num(m[2])}
+    else if((m=l.match(/\bfor\s+(.+?)[,.]?\s+(?:around|about|approx\.?)\s+(\d[\d,]*)\s*(?:pcs|pieces|units|sets)/i))){d=m[1];q=num(m[2])}
+    if(d&&q){d=d.replace(/\.$/,"").trim();items.push({desc:d.charAt(0).toUpperCase()+d.slice(1),qty:q})}
+  }
+  const low=t.toLowerCase();
+  const inco=(t.match(/\b(FOB|CIF|CFR|EXW|FCA|DDP|DAP)\b\s*([A-Z][a-z]+(?: [A-Z][a-z]+)?)?/)||[]);
+  let dest=inco[2]||"";
+  if(!dest){const d=t.match(/(?:ship(?:ped)?|deliver(?:ed)?)\s+to\s+([A-Z][a-zA-Z]+(?: [A-Z][a-zA-Z]+)?)/);if(d)dest=d[1]}
+  const mats=[...new Set(MATS.filter(m=>low.includes(m)).filter((m,_,a)=>!a.some(o=>o!==m&&o.includes(m)&&low.includes(o))))];
+  const stds=STDS.map(r=>(t.match(new RegExp("\\b"+r,"i"))||[])[0]).filter(Boolean);
+  const fin=FIN.map(r=>(t.match(new RegExp(r,"i"))||[])[0]).filter(Boolean);
+  const due=(t.match(/(?:by|before|deliver(?:y)? (?:by|on))\s+(\d{1,2}\s+[A-Z][a-z]+\s+\d{4}|[A-Z][a-z]+\s+\d{1,2},?\s*\d{4})/)||t.match(/within\s+(\d+\s*(?:weeks?|days?|months?))/i)||[])[1]||"";
+  const pay=(t.match(/\b(T\/T[^.\n,]*|L\/C[^.\n,]*|net\s*\d+|D\/P[^.\n,]*)/i)||[])[1]||"";
+  const draw=/(drawing|\.dwg|\bdwg\b|\bstep\b|\.pdf|\(pdf\)|datasheet|spec sheet)/i.test(t);
+  const pack=(t.match(/(pallets?|export cartons?|cartons?|wooden cases?)/gi)||[]);
+  const sig=lines.slice(-2);
+  const em=(cur&&cur.from.match(/<([^>]+)>/)||[])[1]||"";
+  let name=(cur&&cur.from.split("<")[0].trim())||"",co="";
+  const lastLine=lines[lines.length-1]||"";
+  if(lastLine.includes(",")&&!/^[a-z]/.test(lastLine))co=lastLine.split(",").slice(-1)[0].trim();
+  else if(/(GmbH|S\.L\.|Co\.|Ltd|Inc|LLC|S\.A\.)/.test(lastLine))co=lastLine;
+  if(/(GmbH|S\.L\.|Co\.|Ltd|Inc|LLC)/.test(lastLine)&&lastLine.includes(","))co=lastLine.split(",").slice(-1)[0].trim();
+  if(!name&&lines.length)name=lines[lines.length-2]||"";
+  return {items,incoterm:inco[1]||"",dest,mats,stds,fin,due,pay,draw,pack:[...new Set(pack.map(s=>s.toLowerCase()))],name,co,email:em,
+    urgent:/\b(urgent|asap|soon|rush)\b/i.test(t)};
+}
+function flags(x){
+  const f=[];
+  if(!x.items.length)f.push(["need","No clear line items","Ask for part names and quantities."]);
+  else if(x.items.some(i=>!i.qty))f.push(["need","Quantity missing","Ask for order quantity."]);
+  if(!x.mats.length)f.push(["need","Material not stated","Ask which material and grade."]);
+  if(!x.incoterm)f.push(["need","Incoterm missing","Ask for FOB, CIF, EXW or other terms."]);
+  if(!x.dest)f.push(["need","Destination missing","Ask for port or delivery address."]);
+  if(!x.due)f.push(x.urgent?["need","Delivery date unclear","They said 'soon'. Ask for a real date."]:["info","Delivery date not stated","Ask when they need it."]);
+  if(!x.draw)f.push(["need","No drawing or spec file","Ask for a drawing, sample or OEM number."]);
+  if(!x.pay)f.push(["info","Payment terms not stated","Confirm T/T, L/C or other."]);
+  if(!x.stds.length)f.push(["info","No quality standard mentioned","Confirm certificates needed."]);
+  if(!f.some(a=>a[0]=="need"))f.unshift(["good","Ready to quote","Nothing blocking. Set your prices below."]);
+  return f;
+}
+const fmt=n=>"$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function status(s){const x=extract(s.body);return flags(x).some(a=>a[0]=="need")?"warn":"ok"}
+function renderMails(){
+  $("#mails").innerHTML=SAMPLES.map(s=>{const st=s.done?status(s):"new";
+   return `<button class="mail ${cur&&cur.id===s.id?"on":""}" data-id="${s.id}"><b>${s.from.split("<")[0].trim()}</b><small>${s.subj}</small><span class="chip ${st}">${st=="ok"?"Ready to quote":st=="warn"?"Needs info":"New"}</span></button>`}).join("")
+}
+function renderSteps(){
+  const n=["Inquiry","Specs","Gaps","Quote"];
+  $("#steps").innerHTML=n.map((t,i)=>`<div class="step ${stage>=i?"on":""}"><i>${i+1}</i>${t}</div>`).join("")
+}
+function run(){
+  const t=$("#raw").value.trim();
+  if(!t){toast("Paste an inquiry first");return}
+  const x=extract(t),f=flags(x);
+  const key="qdesk-prices-"+btoa(unescape(encodeURIComponent(t))).slice(0,40);
+  let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+  state={x,f,key,price:saved.price||[],lead:saved.lead||"",valid:saved.valid||"30"};
+  if(cur)cur.done=true;
+  stage=3;renderSteps();renderMails();renderOut();
+  setTimeout(()=>document.querySelectorAll(".stage").forEach((e,i)=>setTimeout(()=>e.classList.add("show"),i*140)),20);
+  setTimeout(()=>$("#out").scrollIntoView({behavior:"smooth",block:"start"}),60);
+}
+function renderOut(){
+  const {x,f}=state;
+  const v=(a,b)=>a?`<div class="v">${a}</div>`:`<div class="miss">${b||"Not found"}</div>`;
+  const specs=`<div class="facts">
+   <div class="k">Customer</div>${v(x.name,"")}
+   <div class="k">Company</div>${v(x.co)}
+   <div class="k">Email</div>${v(x.email)}
+   <div class="k">Material</div>${v(x.mats.join(", "))}
+   <div class="k">Finish</div>${v(x.fin.join(", "),"Not stated")}
+   <div class="k">Standards</div>${v(x.stds.join(", "),"Not stated")}
+   <div class="k">Incoterm</div>${v((x.incoterm+(x.dest?" "+x.dest:"")).trim(),"Not stated")}
+   <div class="k">Delivery</div>${v(x.due)}
+   <div class="k">Payment</div>${v(x.pay,"Not stated")}
+   <div class="k">Packing</div>${v(x.pack.join(", "),"Not stated")}
+   <div class="k">Drawing</div>${x.draw?'<div class="v">Mentioned</div>':'<div class="miss">None</div>'}</div>`;
+  const fl=f.map(a=>`<div class="flag ${a[0]}"><div><b>${a[1]}</b>${a[2]}</div></div>`).join("");
+  const rows=x.items.map((it,i)=>`<tr><td>${it.desc}</td><td class="n">${it.qty.toLocaleString()}</td><td style="width:130px"><input data-i="${i}" class="pr" inputmode="decimal" placeholder="0.00" value="${state.price[i]||""}" aria-label="Unit price ${i+1}"></td><td class="n" id="lt${i}">-</td></tr>`).join("");
+  $("#out").innerHTML=`<div class="grid2">
+   <section class="panel card stage"><h3>2. Specs found <em>extracted</em></h3>${specs}
+     ${x.items.length?"":'<p class="note">No line items found.</p>'}</section>
+   <section class="panel card stage"><h3>3. Gaps <em>${f.filter(a=>a[0]=="need").length} to ask</em></h3>${fl}</section></div>
+   <section class="panel card stage"><h3>4. Quote draft <em>you set the price</em></h3>
+     <table><thead><tr><th>Item</th><th style="text-align:right">Qty</th><th>Unit price (USD)</th><th style="text-align:right">Line total</th></tr></thead><tbody>${rows||'<tr><td colspan=4 class="note">Add a line item to the inquiry text to quote.</td></tr>'}</tbody></table>
+     <div class="tot"><span>Total ${x.incoterm?"("+x.incoterm+(x.dest?" "+x.dest:"")+")":""}</span><b id="tot">-</b></div>
+     <div class="grid2" style="margin-top:12px"><div><label class="note">Lead time</label><input id="lead" placeholder="e.g. 35 days after deposit" value="${state.lead}"></div><div><label class="note">Quote valid (days)</label><input id="valid" value="${state.valid}"></div></div>
+     <p class="note">Prices stay empty until you type them. Nothing is suggested and nothing is sent for you.</p></section>
+   <section class="panel card stage"><h3>Email draft <em>review, then send</em></h3><div class="draft" id="draft"></div>
+     <div class="row"><button class="btn" id="copy">Copy email</button><a class="btn dark" id="mailto" style="text-decoration:none" href="#">Open in my mail app</a></div>
+     <p class="note">Sending is always done by you from your own mailbox.</p></section>`;
+  document.querySelectorAll(".pr").forEach(e=>e.oninput=update);
+  $("#lead").oninput=update;$("#valid").oninput=update;
+  $("#copy").onclick=()=>{navigator.clipboard.writeText($("#draft").textContent).then(()=>toast("Email copied"),()=>toast("Select the text and copy"))};
+  update();
+}
+function update(){
+  const {x,f}=state;let tot=0,all=true;
+  document.querySelectorAll(".pr").forEach((e,i)=>{
+    const p=parseFloat(e.value);state.price[i]=e.value;
+    if(p>0){const l=p*x.items[i].qty;tot+=l;$("#lt"+i).textContent=fmt(l)}else{all=false;$("#lt"+i).textContent="-"}
+  });
+  state.lead=$("#lead").value;state.valid=$("#valid").value;
+  $("#tot").textContent=tot>0?fmt(tot)+(all?"":" (partial)"):"-";
+  try{localStorage.setItem(state.key,JSON.stringify({price:state.price,lead:state.lead,valid:state.valid}))}catch(e){}
+  const first=(x.name||"").split(" ")[0]||"there";
+  let b=`Dear ${first},\n\nThank you for your inquiry.\n\n`;
+  const need=f.filter(a=>a[0]=="need");
+  if(x.items.length){
+    b+="Our quotation:\n";
+    x.items.forEach((it,i)=>{const p=parseFloat(state.price[i]);b+=`- ${it.desc}, ${it.qty.toLocaleString()} pcs: ${p>0?fmt(p)+" per pc, "+fmt(p*it.qty)+" total":"[price]"}\n`});
+    b+=`Terms: ${x.incoterm?x.incoterm+(x.dest?" "+x.dest:""):"[Incoterm]"}; payment ${x.pay||"[payment terms]"}; lead time ${state.lead||"[lead time]"}; valid ${state.valid||"30"} days.\n\n`;
+  }
+  if(need.length){b+="To confirm the quote, please send us:\n"+need.map(a=>"- "+a[2].replace(/^Ask (for |which |when |if )?/i,"").replace(/^./,c=>c.toUpperCase()).replace(/\.$/,"")).join("\n")+"\n\n"}
+  b+="Best regards,\n[Your name]\n[Your company]";
+  $("#draft").textContent=b;
+  const sub=encodeURIComponent("Re: "+(cur?cur.subj:"Your inquiry"));
+  $("#mailto").href=`mailto:${x.email||""}?subject=${sub}&body=${encodeURIComponent(b)}`;
+}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1800)}
+function pick(id){cur=SAMPLES.find(s=>s.id==id);$("#raw").value=cur.body;$("#srcTag").textContent=cur.subj;stage=0;renderSteps();renderMails();$("#out").innerHTML=""}
+$("#mails").onclick=e=>{const b=e.target.closest(".mail");if(b)pick(b.dataset.id)};
+$("#newBtn").onclick=()=>{cur=null;$("#raw").value="";$("#srcTag").textContent="pasted";$("#out").innerHTML="";stage=0;renderSteps();renderMails();$("#raw").focus()};
+$("#clear").onclick=$("#newBtn").onclick;
+$("#run").onclick=()=>{if(!cur)cur={id:0,from:"",subj:"Your inquiry",body:""};run()};
+$("#raw").oninput=()=>{if(cur&&cur.id)cur=null;renderMails()};
+renderMails();renderSteps();
+$("#out").innerHTML='<div class="panel empty"><img src="../3-qsorted.webp" alt=""><p>Pick an inquiry on the left, or paste your own, then press Triage.</p></div>';
+</script>
+</body>
+</html>
